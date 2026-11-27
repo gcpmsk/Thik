@@ -753,3 +753,18 @@ Low-Stock पर दोनों Owner को WhatsApp + AI कॉल, बार
 | `call.js`, `emergency.js`, `sg-extra.css` | App के दोनों screen + Order Book का नया look |
 | `functions/api/call.js` | `/api/call` (Owner key) |
 | `call.test.mjs` | `npm test` — in-memory PostgreSQL पर logic test |
+
+
+---
+
+## 🚨 Emergency Wala — Live Stock · 🏬 Storage Hall · ⚙️ Settings
+
+- **माल आवत tab और बारदाना हिसाब हटा दिए गए.** माल Notebook के *माल आवत खाते* से अपने आप आता है (NETT / FILL − सूती बोरा कटौती).
+- **📦 Live Stock** — हर माल / Storage Hall item का कार्ड: कितना बोरा + kg, Order कितना चाहिए, और कितना चाहिए, Limit, LOW STOCK, आने वाले काम (तारीख़ के साथ).
+- **🏬 Storage Hall** — खाली सूती बोरा, 5kg / 10kg Pouch Rolling Packet Bundle, Atta खाली बोरा 18/23/48kg, Chokar खाली बोरा, Plastic खाली बोरा.
+  यहाँ "अभी कितना available है" भरकर Save करें; आगे का घटना-बढ़ना अपने आप.
+  - रसीद कटते ही Settings की table से सामान घटता है (5kg रसीद → Pouch roll = packet ÷ *1 roll में कितने packet*).
+  - गेहूँ ख़त्म होते ही उतने बोरे ख़ाली: Notebook में **Plastic (P)** में भरे बोरे = Plastic खाली बोरा, बाक़ी सब सूती.
+  - 📅 बोरा / चक्की / कुटकी / और काम की तारीख़ जोड़ें → Live Stock में आज / कल / देर दिखता है.
+- **⚙️ Settings** — सूती बोरा कटौती (kg), Opening गेहूँ stock, Storage Hall limit + roll साइज़, रसीद-item → सामान mapping, Owner alert.
+- Storage Hall का डेटा `sg_em_hall` key में sync होता है. Low-stock WhatsApp/AI call अभी सिर्फ़ गेहूँ/चना के लिए server से जाता है; Storage Hall का LOW app में दिखता है.
